@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Todo's</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h1>ALL TASKS (TODO)</h1>
+    <% for(task of allTasks) { %>
+        <div class="tasks">
+            <ul>
+                <li class="indTask <%= task.completed ? 'completed' : '' %>">
+                    <%= task.description %>
+                </li>
+                <form action="/tasks/<%= task.id %>/completed?_method=PUT" method="POST">
+                    <button class="taskCompleted">Completed</button>
+                </form>
+                <form action="/tasks/<%= task.id %>/delete?_method=DELETE" method="POST">
+                    <button class="taskDeleted">Delete</button>
+                </form>
+            </ul>
+        </div>
+
+    <% } %>
+
+    <br>
+    <br>
+    <a class="newTask" href="http://localhost:3001/tasks/new">Create New Task</a>
+</body>
+</html>
